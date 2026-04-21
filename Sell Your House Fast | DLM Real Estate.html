@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell Your House Fast | DLM Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#0A0A0A;
+  --white:#FFFFFF;
+  --green:#1FA855;
+  --green-light:#2DC76D;
+  --gray:#F4F4F4;
+  --mid:#888;
+  --border:#E8E8E8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--black);line-height:1.6;}
+
+/* ── NAV ── */
+nav{background:var(--black);padding:18px 60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--white);text-decoration:none;}
+.nav-phone{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--green);text-decoration:none;}
+
+/* ── HERO ── */
+.hero{background:var(--black);padding:100px 60px 80px;position:relative;overflow:hidden;}
+.hero::before{
+  content:'';position:absolute;top:0;right:0;width:50%;height:100%;
+  background:linear-gradient(135deg,transparent 0%,rgba(31,168,85,0.06) 100%);
+  pointer-events:none;
+}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:4px;color:var(--green);text-transform:uppercase;margin-bottom:20px;}
+.hero-hl{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,7vw,110px);line-height:0.9;color:var(--white);letter-spacing:2px;margin-bottom:24px;}
+.hero-hl span{color:var(--green);}
+.hero-sub{font-size:17px;line-height:1.75;color:rgba(255,255,255,0.5);max-width:560px;margin-bottom:40px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--green);color:var(--white);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;text-decoration:none;display:inline-block;transition:background .2s;}
+.btn-primary:hover{background:var(--green-light);}
+.btn-secondary{background:transparent;color:var(--white);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:15px 32px;border:1px solid rgba(255,255,255,0.2);text-decoration:none;display:inline-block;transition:border-color .2s;}
+.btn-secondary:hover{border-color:var(--white);}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid rgba(255,255,255,0.08);padding-top:40px;max-width:600px;}
+.hero-stat{padding-right:32px;}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--green);letter-spacing:2px;display:block;line-height:1;}
+.hero-stat-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-top:4px;}
+
+/* ── TRUST BAR ── */
+.trust{background:var(--green);padding:18px 60px;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;}
+.trust-item{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--white);text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.trust-item::before{content:'✓';font-size:14px;}
+
+/* ── SECTION SHARED ── */
+section{padding:90px 60px;}
+.section-tag{font-size:10px;font-weight:700;letter-spacing:4px;color:var(--green);text-transform:uppercase;margin-bottom:14px;}
+.section-hl{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,58px);color:var(--black);line-height:1;margin-bottom:16px;}
+.section-sub{font-size:15px;color:var(--mid);line-height:1.75;max-width:560px;}
+
+/* ── HOW IT WORKS ── */
+.hiw{background:var(--black);}
+.hiw .section-hl{color:var(--white);}
+.hiw .section-sub{color:rgba(255,255,255,0.4);}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;}
+.step{background:#111;padding:44px 36px;position:relative;border-top:3px solid transparent;transition:border-color .2s;}
+.step:hover{border-color:var(--green);}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(255,255,255,0.05);line-height:1;position:absolute;top:20px;right:24px;}
+.step-icon{width:44px;height:44px;background:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:18px;}
+.step-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);letter-spacing:1px;margin-bottom:10px;}
+.step-body{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.75;}
+.step-time{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-top:16px;}
+
+/* ── WHY DLM ── */
+.why{background:var(--gray);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px;}
+.why-list{display:flex;flex-direction:column;gap:0;}
+.why-item{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);}
+.why-item:last-child{border-bottom:none;}
+.why-check{width:24px;height:24px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.why-check svg{width:12px;height:12px;}
+.why-item-title{font-size:14px;font-weight:700;color:var(--black);margin-bottom:4px;}
+.why-item-body{font-size:13px;color:var(--mid);line-height:1.65;}
+.why-callout{background:var(--black);padding:44px;display:flex;flex-direction:column;gap:20px;}
+.callout-label{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--green);text-transform:uppercase;}
+.callout-quote{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);line-height:1.1;letter-spacing:1px;}
+.callout-attr{font-size:12px;color:rgba(255,255,255,0.35);margin-top:8px;}
+.callout-divider{height:1px;background:rgba(255,255,255,0.08);}
+.callout-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.callout-stat-num{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--green);display:block;line-height:1;}
+.callout-stat-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.3);text-transform:uppercase;}
+
+/* ── SITUATIONS ── */
+.situations{background:var(--white);}
+.sit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:50px;}
+.sit-card{border:1px solid var(--border);padding:28px 24px;transition:border-color .2s;}
+.sit-card:hover{border-color:var(--green);}
+.sit-title{font-size:14px;font-weight:700;color:var(--black);margin-bottom:6px;}
+.sit-body{font-size:12px;color:var(--mid);line-height:1.65;}
+
+/* ── COMPARISON TABLE ── */
+.compare{background:var(--black);}
+.compare .section-hl{color:var(--white);}
+.compare .section-sub{color:rgba(255,255,255,0.4);}
+.table{width:100%;border-collapse:collapse;margin-top:50px;}
+.table th{padding:14px 20px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-align:left;}
+.table th:first-child{color:rgba(255,255,255,0.3);}
+.table th.dlm{color:var(--green);}
+.table th.trad{color:rgba(255,255,255,0.3);}
+.table td{padding:16px 20px;font-size:13px;border-top:1px solid rgba(255,255,255,0.06);}
+.table td:first-child{color:rgba(255,255,255,0.5);font-weight:600;}
+.table td.yes{color:var(--green);font-weight:700;}
+.table td.no{color:#555;}
+.table tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* ── FAQ ── */
+.faq{background:var(--gray);}
+.faq-list{margin-top:50px;display:flex;flex-direction:column;gap:0;max-width:760px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{padding:22px 0;font-size:15px;font-weight:700;color:var(--black);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.faq-q::after{content:'+';font-size:22px;color:var(--green);font-weight:400;flex-shrink:0;}
+.faq-a{font-size:13px;color:var(--mid);line-height:1.75;padding-bottom:20px;display:none;}
+.faq-item.open .faq-q::after{content:'−';}
+.faq-item.open .faq-a{display:block;}
+
+/* ── CTA ── */
+.cta{background:var(--green);padding:90px 60px;text-align:center;}
+.cta-hl{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,86px);color:var(--white);letter-spacing:2px;line-height:1;margin-bottom:16px;}
+.cta-sub{font-size:15px;color:rgba(255,255,255,0.7);margin-bottom:40px;}
+.cta-phone{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,60px);color:var(--white);letter-spacing:4px;display:block;margin-bottom:8px;text-decoration:none;}
+.cta-email{font-size:14px;color:rgba(255,255,255,0.6);}
+.cta-or{font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin:24px 0;}
+.cta-web{font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;}
+
+/* ── FOOTER ── */
+footer{background:var(--black);padding:28px 60px;display:flex;align-items:center;justify-content:space-between;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:rgba(255,255,255,0.3);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.2);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">DLM Real Estate</a>
+  <a class="nav-phone" href="tel:8162902413">816-290-2413</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">We Buy Houses — Kansas</div>
+  <h1 class="hero-hl">Sell Your<br>House <span>Fast.</span><br>Any Condition.</h1>
+  <p class="hero-sub">We buy distressed properties across Leavenworth, Topeka, and Kansas City — as-is, for cash, with zero hassle. No repairs. No agent fees. No waiting around.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="tel:8162902413">Call 816-290-2413</a>
+    <a class="btn-secondary" href="mailto:DLMRealEstate@yahoo.com">Email Us</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">24hr</span>
+      <div class="hero-stat-lbl">Cash Offer</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">7</span>
+      <div class="hero-stat-lbl">Day Close</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">$0</span>
+      <div class="hero-stat-lbl">Fees or Costs</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item">No Repairs Required</div>
+  <div class="trust-item">No Agent Commissions</div>
+  <div class="trust-item">We Cover Closing Costs</div>
+  <div class="trust-item">Local Kansas Investor</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="hiw">
+  <div class="section-tag">Simple Process</div>
+  <div class="section-hl" style="color:#fff;">How It Works</div>
+  <p class="section-sub">Three steps. No surprises. You're in control the whole time.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📞</div>
+      <div class="step-title">Call or Text Us</div>
+      <p class="step-body">Tell us about your property — condition, location, situation. No obligation, no pressure. We just need the basics to get started.</p>
+      <div class="step-time">Takes 5 minutes</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">💵</div>
+      <div class="step-title">Get a Cash Offer</div>
+      <p class="step-body">We'll run our numbers and come back to you with a fair cash offer within 24 hours. No obligation to accept. No lowballing — we give you our best number upfront.</p>
+      <div class="step-time">Within 24 hours</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🔑</div>
+      <div class="step-title">Close on Your Terms</div>
+      <p class="step-body">You pick the closing date. We can close in as little as 7 days or give you more time if you need it. We handle all paperwork and cover every closing cost.</p>
+      <div class="step-time">As fast as 7 days</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DLM -->
+<section class="why">
+  <div class="section-tag">Why Choose DLM</div>
+  <div class="section-hl">We're Not a<br>Big Corporation.</div>
+  <p class="section-sub">DLM Real Estate is a local Kansas investor — not a hedge fund, not an iBuyer, not an out-of-state company. You deal directly with Ivan, the owner, every step of the way.</p>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="why-item-title">You talk to the owner directly</div>
+          <div class="why-item-body">No call centers, no middlemen, no getting passed around. Ivan handles every deal personally from first call to closing.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="why-item-title">We actually close</div>
+          <div class="why-item-body">We've closed on multiple properties across Leavenworth, Topeka, and Kansas City. We don't make offers we can't back up.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="why-item-title">Truly as-is</div>
+          <div class="why-item-body">Don't clean, don't fix, don't stage. We've bought properties that needed full gut rehabs. Condition is never a dealbreaker for us.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="why-item-title">Zero fees, zero commissions</div>
+          <div class="why-item-body">What we offer is what you walk away with. No agent cuts, no hidden fees, no surprise deductions at closing.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <div class="why-item-title">Your timeline, not ours</div>
+          <div class="why-item-body">Need to close in 7 days? Done. Need 60 days to figure out your next move? Also fine. We work around your situation.</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-callout">
+      <div class="callout-label">By the Numbers</div>
+      <div class="callout-stat-row">
+        <div>
+          <span class="callout-stat-num">6+</span>
+          <div class="callout-stat-lbl">Properties Purchased</div>
+        </div>
+        <div>
+          <span class="callout-stat-num">KS</span>
+          <div class="callout-stat-lbl">Local Kansas Investor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SITUATIONS -->
+<section class="situations">
+  <div class="section-tag">We Can Help If You're</div>
+  <div class="section-hl">Whatever Your<br>Situation, We Buy.</div>
+  <p class="section-sub">We work with sellers in all kinds of circumstances. If you need to sell, we want to hear from you.</p>
+  <div class="sit-grid">
+    <div class="sit-card">
+      <div class="sit-title">Facing Foreclosure</div>
+      <p class="sit-body">Behind on payments and running out of time? A fast cash sale can stop foreclosure and protect your credit before it's too late.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Inherited a Property</div>
+      <p class="sit-body">Inherited a house you don't want to deal with? We buy probate and inherited properties as-is — no repairs, no hassle.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Going Through Divorce</div>
+      <p class="sit-body">Need to liquidate a shared property quickly and move on? We make the process fast and simple so you can focus on what matters.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Tired of Bad Tenants</div>
+      <p class="sit-body">Done being a landlord? We buy rental properties occupied or vacant — even with difficult tenants in place.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Major Repairs Needed</div>
+      <p class="sit-body">Foundation issues, fire damage, roof problems — we've seen it all. We buy properties that need serious work and handle everything ourselves.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Relocating for Work</div>
+      <p class="sit-body">Got a job transfer and can't wait for a traditional sale? We work on your timeline so you can move when you need to.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Behind on Taxes</div>
+      <p class="sit-body">Tax liens piling up? We can work through properties with back taxes and get you out from under the burden fast.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Estate Sale</div>
+      <p class="sit-body">Managing a loved one's estate and need to sell quickly? We handle it with respect for your situation and move at whatever pace you need.</p>
+    </div>
+    <div class="sit-card">
+      <div class="sit-title">Just Want Out Fast</div>
+      <p class="sit-body">Sometimes you just don't want to deal with listings, showings, and waiting. We get it. Call us and we'll make it simple.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="compare">
+  <div class="section-tag">How We Stack Up</div>
+  <div class="section-hl" style="color:#fff;">DLM vs.<br>Traditional Sale</div>
+  <p class="section-sub" style="color:rgba(255,255,255,0.4);">See why more Kansas sellers are skipping the traditional route.</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="dlm">DLM Real Estate</th>
+        <th class="trad">Traditional Sale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Time to Offer</td><td class="yes">24 Hours</td><td class="no">Days to Weeks</td></tr>
+      <tr><td>Time to Close</td><td class="yes">7–14 Days</td><td class="no">30–90 Days</td></tr>
+      <tr><td>Repairs Required</td><td class="yes">None</td><td class="no">Usually Yes</td></tr>
+      <tr><td>Agent Commissions</td><td class="yes">$0</td><td class="no">5–6% of Sale Price</td></tr>
+      <tr><td>Closing Costs</td><td class="yes">We Cover Them</td><td class="no">Seller Typically Pays</td></tr>
+      <tr><td>Open Houses / Showings</td><td class="yes">None</td><td class="no">Multiple Required</td></tr>
+      <tr><td>Sale Fall Through Risk</td><td class="yes">Very Low</td><td class="no">High (Financing Falls)</td></tr>
+      <tr><td>Flexible Closing Date</td><td class="yes">Yes — Your Timeline</td><td class="no">Buyer's Timeline</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-tag">Common Questions</div>
+  <div class="section-hl">FAQ</div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Will you lowball me?</div>
+      <div class="faq-a">No. We run our numbers based on the property's condition, location, and what comparable homes are selling for in the area. We give our best offer upfront — we're not in the business of wasting your time with numbers that don't make sense.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need to make any repairs before you buy?</div>
+      <div class="faq-a">Absolutely not. We buy as-is. Don't clean, don't fix anything, don't even take out the trash if you don't want to. We've bought properties that needed full gut rehabs — condition is never a dealbreaker.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How fast can you actually close?</div>
+      <div class="faq-a">As fast as 7 days if needed. We pay cash so there's no bank or lender slowing things down. If you need more time — 30, 60 days — that works too. We close on your schedule.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I still have a mortgage on the property?</div>
+      <div class="faq-a">That's not a problem. The proceeds from the sale pay off your remaining mortgage balance at closing. You receive whatever is left over after that — same as any normal sale.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are there any fees or commissions?</div>
+      <div class="faq-a">None. We're not agents, so there are no commissions. We also cover all closing costs. What we offer is what you walk away with.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What areas do you buy in?</div>
+      <div class="faq-a">We primarily buy in Leavenworth, Topeka, and the Kansas City metro area. If your property is in Kansas and you're not sure if we cover your area, just call us — we're happy to talk it through.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Am I obligated to sell if I request an offer?</div>
+      <div class="faq-a">Not at all. Getting an offer from us is 100% free and there's zero obligation. If the number works for you, great. If not, no hard feelings — it costs you nothing to find out.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Who am I actually dealing with?</div>
+      <div class="faq-a">You deal directly with Ivan De Leon, the owner of DLM Real Estate LLC. This isn't a call center or a company that farms your info out to other investors. It's a local Kansas operation and you'll have Ivan's direct number from day one.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-hl">Ready to Get<br>Your Offer?</div>
+  <p class="cta-sub">Call or text us. We'll get back to you within 24 hours with a fair cash offer — no obligation, no pressure.</p>
+  <a class="cta-phone" href="tel:8162902413">816-290-2413</a>
+  <div class="cta-or">Or Email Us</div>
+  <div class="cta-email">DLMRealEstate@yahoo.com</div>
+  <div style="margin-top:32px;"><div class="cta-web">dlmrealestate.net</div></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">DLM Real Estate LLC</div>
+  <div class="footer-copy">© 2026 Ivan De Leon Martinez · Kansas</div>
+</footer>
+
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
